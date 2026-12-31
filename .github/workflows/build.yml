@@ -140,16 +140,16 @@ jobs:
                       if(i==null) i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.youtube.com"));
                       startActivity(i);
                   }else if(t.contains("فيسبوك")||t.contains("فيس")){Intent i=getPackageManager().getLaunchIntentForPackage("com.facebook.katana");if(i!=null)startActivity(i);}
-else if(t.contains("تيك")){Intent i=getPackageManager().getLaunchIntentForPackage("com.zhiliaoapp.musically");if(i!=null)startActivity(i);}
-else if(t.contains("واتس")){Intent i=getPackageManager().getLaunchIntentForPackage("com.whatsapp");if(i!=null)startActivity(i);}
-else if(t.contains("انستا")){Intent i=getPackageManager().getLaunchIntentForPackage("com.instagram.android");if(i!=null)startActivity(i);}
-else if(t.contains("ماسنجر")){Intent i=getPackageManager().getLaunchIntentForPackage("com.facebook.orca");if(i!=null)startActivity(i);}
-else if(t.contains("جوجل")||t.contains("كروم")){Intent i=getPackageManager().getLaunchIntentForPackage("com.android.chrome");if(i==null)i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com"));startActivity(i);}else if(t.contains("ملفات")){Intent i=new Intent(Intent.ACTION_GET_CONTENT);i.setType("*/*");startActivity(i);}
-else if(t.contains("صور")||t.contains("معرض")||t.contains("جلري")){Intent i=new Intent(Intent.ACTION_VIEW);i.setType("image/*");startActivity(i);}
-else if(t.contains("اغاني")||t.contains("أغاني")||t.contains("موسيقى")){Intent i=new Intent(Intent.ACTION_VIEW);i.setType("audio/*");startActivity(i);}
-else if(t.contains("اعدادات")||t.contains("إعدادات")){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}
-else if(t.contains("كاميرا")){startActivity(new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE));}
-else{String q=t.replace("افتح","").trim();boolean f=false;for(android.content.pm.ApplicationInfo a:getPackageManager().getInstalledApplications(0)){String n=getPackageManager().getApplicationLabel(a).toString().toLowerCase();if(q.length()>1&&n.contains(q.toLowerCase())){Intent i=getPackageManager().getLaunchIntentForPackage(a.packageName);if(i!=null){startActivity(i);f=true;break;}}}if(!f&&t.contains("افتح"))speak("مش لاقي البرنامج ده يا هشام");};}
+                  else if(t.contains("تيك")){Intent i=getPackageManager().getLaunchIntentForPackage("com.zhiliaoapp.musically");if(i!=null)startActivity(i);}
+                  else if(t.contains("واتس")){Intent i=getPackageManager().getLaunchIntentForPackage("com.whatsapp");if(i!=null)startActivity(i);}
+                  else if(t.contains("انستا")){Intent i=getPackageManager().getLaunchIntentForPackage("com.instagram.android");if(i!=null)startActivity(i);}
+                  else if(t.contains("ماسنجر")){Intent i=getPackageManager().getLaunchIntentForPackage("com.facebook.orca");if(i!=null)startActivity(i);}
+                  else if(t.contains("جوجل")||t.contains("كروم")){Intent i=getPackageManager().getLaunchIntentForPackage("com.android.chrome");if(i==null)i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com"));startActivity(i);}else if(t.contains("ملفات")){Intent i=new Intent(Intent.ACTION_GET_CONTENT);i.setType("*/*");startActivity(i);}
+                  else if(t.contains("صور")||t.contains("معرض")||t.contains("جلري")){Intent i=new Intent(Intent.ACTION_VIEW);i.setType("image/*");startActivity(i);}
+                  else if(t.contains("اغاني")||t.contains("أغاني")||t.contains("موسيقى")){Intent i=new Intent(Intent.ACTION_VIEW);i.setType("audio/*");startActivity(i);}
+                  else if(t.contains("اعدادات")||t.contains("إعدادات")){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}
+                  else if(t.contains("كاميرا")){startActivity(new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE));}
+                  else{String q=t.replace("افتح","").trim();boolean f=false;for(android.content.pm.ApplicationInfo a:getPackageManager().getInstalledApplications(0)){String n=getPackageManager().getApplicationLabel(a).toString().toLowerCase();if(q.length()>1&&n.contains(q.toLowerCase())){Intent i=getPackageManager().getLaunchIntentForPackage(a.packageName);if(i!=null){startActivity(i);f=true;break;}}}if(!f&&t.contains("افتح"))speak("مش لاقي البرنامج ده يا هشام");};}
         
               protected void onDestroy(){ if(sr!=null) sr.destroy(); if(tts!=null) tts.shutdown(); super.onDestroy(); }
           }
